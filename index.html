@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Estoque Avançado</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <h1>📦 Sistema de Estoque Avançado — DEMO Profissional</h1>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Cards de Métricas -->
+  <section class="metrics-cards">
+    <div class="card">
+      <h3>Total Produtos</h3>
+      <p id="totalProducts">0</p>
+    </div>
+    <div class="card">
+      <h3>Em Estoque</h3>
+      <p id="inStock">0</p>
+    </div>
+    <div class="card">
+      <h3>Em Preparação</h3>
+      <p id="inPreparation">0</p>
+    </div>
+    <div class="card">
+      <h3>Vendidos Hoje</h3>
+      <p id="soldToday">0</p>
+    </div>
+    <div class="card">
+      <h3>Retornos</h3>
+      <p id="returned">0</p>
+    </div>
+  </section>
+
+  <!-- Formulário de cadastro -->
+  <section class="form-section">
+    <h2>Adicionar Produto</h2>
+    <form id="productForm">
+      <input type="text" id="productName" placeholder="Nome do Produto" required>
+      <input type="number" id="productQty" placeholder="Quantidade Inicial" min="0" required>
+      <input type="number" id="productMin" placeholder="Estoque Mínimo" min="0" required>
+      <button type="submit">Adicionar Produto</button>
+      <button type="button" id="resetBtn">Resetar Demo</button>
+    </form>
+  </section>
+
+  <!-- Filtros -->
+  <section class="filter-section">
+    <input type="text" id="searchInput" placeholder="Buscar produto...">
+    <select id="statusFilter">
+      <option value="Todos">Todos</option>
+      <option value="Em Estoque">Em Estoque</option>
+      <option value="Baixo Estoque">Baixo Estoque</option>
+      <option value="Esgotado">Esgotado</option>
+      <option value="Em Preparação">Em Preparação</option>
+    </select>
+  </section>
+
+  <!-- Tabela de produtos -->
+  <section class="products-section">
+    <h2>Produtos Cadastrados</h2>
+    <div class="table-container">
+      <table id="productsTable">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Qtd</th>
+            <th>Estoque Mínimo</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Dashboard de gráficos -->
+  <section class="dashboard-section">
+    <h2>📊 Dashboard Avançado</h2>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Status de Estoque</h3>
+        <canvas id="statusChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Movimentação Hoje</h3>
+        <canvas id="movementChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Vendas por Minuto</h3>
+        <canvas id="flowChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Top Produtos Vendidos</h3>
+        <canvas id="topProductsChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>💻 Demo avançada — Desenvolvido por <a href="https://github.com/daltonneres" target="_blank">Dalton Neres</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
